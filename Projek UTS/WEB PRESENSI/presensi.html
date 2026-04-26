@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presensi Kelas SI B</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top,#0a0f1f,#000);
+    color:white;
+    min-height:100vh;
+}
+
+/* BACKGROUND ANIMASI */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(120deg,transparent 40%,rgba(0,150,255,0.2)),
+    linear-gradient(300deg,transparent 40%,rgba(255,0,0,0.2));
+    animation:move 6s linear infinite;
+    z-index:-1;
+}
+
+@keyframes move{
+    0%{background-position:0 0,0 0;}
+    100%{background-position:300px 300px,-300px -300px;}
+}
+
+/* CONTAINER */
+.container{
+    width:95%;
+    max-width:1100px;
+    margin:40px auto;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:28px;
+    background:linear-gradient(90deg,#00c6ff,#ff003c);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* FORM */
+.form-box{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input,select{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:white;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(90deg,#00c6ff,#ff003c);
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    box-shadow:0 0 15px #00c6ff;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.05);
+}
+
+th,td{
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#111;
+    color:#00c6ff;
+}
+
+tr:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* STATUS */
+.badge{
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.hadir{background:#00ff88;color:black;}
+.izin{background:#ffc107;color:black;}
+.sakit{background:#ff003c;}
+
+/* DELETE */
+.delete{
+    background:red;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <div class="header">
+        <h1><i class="fa fa-user-check"></i> PRESENSI KELAS SI B</h1>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-box">
+        <div class="input-group">
+            <input type="text" id="nama" placeholder="Nama">
+            <input type="text" id="nim" placeholder="NIM">
+            <select id="status">
+                <option>Hadir</option>
+                <optioN>Alpa</optioN>
+                <option>Izin</option>
+                <option>Sakit</option>
+            </select>
+            <button onclick="tambah()">Tambah</button>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Kelas</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+
+</div>
+
+<script>
+let data = [
+    {nama:"Jhonatan Wijaya", nim:"202401035"},
+    {nama:"Josefa Maria Fangohai", nim:"202401036"},
+    {nama:"Karolus Yoseph Renyaan", nim:"202401037"},
+    {nama:"Lukas Malindar", nim:"202401040"},
+    {nama:"Margaretha Theresia Kamalera", nim:"202401041"},
+    {nama:"Maria Aryana Novanti", nim:"202401042"},
+    {nama:"Maria Gabriela M. Tandy", nim:"202401043"},
+    {nama:"Maria Nadia Putri Odo", nim:"202401044"},
+    {nama:"Merlyanti Abi", nim:"202401045"},
+    {nama:"Miani Zoromi", nim:"202401046"},
+    {nama:"Nadia Harefa", nim:"202401047"},
+    {nama:"Novita Hilmi Ramdani", nim:"202401048"},
+    {nama:"Oktavianus Mbele", nim:"202401049"},
+    {nama:"Panji Wicaksono", nim:"202401050"}
+];
+
+// set default
+data = data.map(d => ({
+    ...d,
+    kelas:"SI B",
+    status:"Hadir",
+    tanggal:new Date().toLocaleDateString("id-ID")
+}));
+
+function render(){
+    let table = document.getElementById("data");
+    table.innerHTML = "";
+
+    data.forEach((d,i)=>{
+        let warna = d.status.toLowerCase();
+
+        table.innerHTML += `
+        <tr>
+            <td>${i+1}</td>
+            <td>${d.nama}</td>
+            <td>${d.nim}</td>
+            <td>${d.kelas}</td>
+            <td><span class="badge ${warna}">${d.status}</span></td>
+            <td>${d.tanggal}</td>
+            <td><button class="delete" onclick="hapus(${i})">Hapus</button></td>
+        </tr>`;
+    });
+}
+
+function tambah(){
+    let nama = document.getElementById("nama").value;
+    let nim = document.getElementById("nim").value;
+    let status = document.getElementById("status").value;
+
+    if(nama=="" || nim==""){
+        alert("Isi dulu data!");
+        return;
+    }
+
+    data.push({
+        nama,
+        nim,
+        kelas:"SI B",
+        status,
+        tanggal:new Date().toLocaleDateString("id-ID")
+    });
+
+    render();
+}
+
+function hapus(i){
+    data.splice(i,1);
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
